@@ -45,15 +45,23 @@ As an alternative to a local setup, open this repository on GitHub, select **Cod
 ## Tools and References
 
 - [FIPS 180-4: Secure Hash Standard](https://doi.org/10.6028/NIST.FIPS.180-4): the official definition of SHA-256, which every problem is based on.
+- [NIST example values](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/example-values): worked SHA-256 examples with intermediate values, used to check results.
 - [NumPy](https://numpy.org/doc/stable/): provides the fixed-width `uint32` integers used to represent 32-bit words.
 - [NumPy data types](https://numpy.org/doc/stable/user/basics.types.html): explains `uint32` and how fixed-width integers overflow.
+- [NumPy bit-wise operations](https://numpy.org/doc/stable/reference/routines.bitwise.html): how `&`, `^`, `~`, `>>` and `<<` work on `uint32` values.
+- [NumPy byte order](https://numpy.org/doc/stable/user/basics.byteswapping.html): explains the `>` and `<` dtype prefixes used to read big-endian words.
+- [`numpy.frombuffer`](https://numpy.org/doc/stable/reference/generated/numpy.frombuffer.html): turns raw bytes into an array of words.
+- [`numpy.reshape`](https://numpy.org/doc/stable/reference/generated/numpy.reshape.html): used to split a long message into rows of 16 words, one per block.
+- [`numpy.cbrt`](https://numpy.org/doc/stable/reference/generated/numpy.cbrt.html): calculates the cube roots used to generate the round constants.
+- [`numpy.errstate`](https://numpy.org/doc/stable/reference/generated/numpy.errstate.html): turns off overflow warnings during the 32-bit additions in the compression function.
 - [Python `hashlib`](https://docs.python.org/3/library/hashlib.html): Python's built-in SHA-256, used to test this implementation.
 - [Python `bytes`](https://docs.python.org/3/library/stdtypes.html#bytes-objects): the type used for input messages.
-- [Jupyter Notebook](https://jupyter.org/): the environment used to run `problems.
-ipynb`.
 - [Python `int.to_bytes` / `int.from_bytes`](https://docs.python.org/3/library/stdtypes.html#int.to_bytes): convert between integers and big-endian bytes.
-- [NumPy byte order](https://numpy.org/doc/stable/user/basics.byteswapping.html): explains the `>` and `<` dtype prefixes used to read big-endian words.
+- [Jupyter Notebook](https://jupyter.org/): the environment used to run `problems.ipynb`.
+- [PEP 8](https://peps.python.org/pep-0008/): the Python style guide followed in the notebook.
+- [numpydoc Style Guide](https://numpydoc.readthedocs.io/en/latest/format.html): the docstring format used for the functions.
 - [Danny Cohen, *On Holy Wars and a Plea for Peace* (1980)](https://www.rfc-editor.org/ien/ien137.txt): the paper that introduced the terms big-endian and little-endian.
+
 
 ## Author
 
